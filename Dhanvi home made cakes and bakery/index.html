@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhanvi Homemade Cakes & Bakery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-birthday-cake"></i>
+                    <span>Dhanvi's Bakery</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#cakes">Cakes</a></li>
+                    <li><a href="#brownies">Brownies</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#payment">Payment</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li>
+                        <a href="#" class="cart-icon" id="cartBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Dhanvi Homemade Cakes & Bakery</h1>
+            <p>Handcrafted with love, baked to perfection. Every cake tells a story of tradition and taste.</p>
+            <a href="#cakes" class="btn btn-primary">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <!-- Cakes Section -->
+    <section id="cakes" class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>🎂 Our Cakes</h2>
+                <p>Freshly baked homemade cakes with rich flavours</p>
+            </div>
+            <div class="menu-grid" id="cakesContainer">
+                <!-- Cakes will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Brownies Section -->
+    <section id="brownies" class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>🍫 Our Brownies</h2>
+                <p>Irresistible brownies for every chocolate lover</p>
+            </div>
+            <div class="menu-grid" id="browniesContainer">
+                <!-- Brownies will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section id="payment" class="payment-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>💳 Payment Options</h2>
+                <p>Secure & easy payment via UPI</p>
+            </div>
+            <div class="payment-content">
+                <div class="payment-info">
+                    <div class="payment-card">
+                        <div class="payment-card-header">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>UPI Payment</h3>
+                        </div>
+                        <div class="payment-qr-area">
+                            <!-- QR Code placeholder - Replace with your actual UPI QR code image -->
+                            <div class="qr-placeholder" id="qrPlaceholder">
+                                <i class="fas fa-qrcode"></i>
+                                <p>Scan to Pay</p>
+                            </div>
+                            <img id="qrImage" src="" alt="UPI QR Code" style="display:none;" onerror="document.getElementById('qrPlaceholder').style.display='flex'">
+                        </div>
+                        <div class="upi-details">
+                            <div class="upi-id-box">
+                                <span class="upi-label">UPI ID:</span>
+                                <span class="upi-id" id="upiIdDisplay">dhanvicakes@upi</span>
+                                <button class="copy-btn" onclick="copyUPIId()" title="Copy UPI ID">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <p class="upi-instruction">Pay to this UPI ID using any UPI app</p>
+                        </div>
+                    </div>
+
+                    <div class="payment-apps">
+                        <h3>Pay with your favourite UPI App</h3>
+                        <div class="app-buttons">
+                            <button class="app-btn gpay" onclick="openUPIApp('gpay')">
+                                <i class="fab fa-google"></i>
+                                <span>Google Pay</span>
+                            </button>
+                            <button class="app-btn phonepe" onclick="openUPIApp('phonepe')">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>PhonePe</span>
+                            </button>
+                            <button class="app-btn paytm" onclick="openUPIApp('paytm')">
+                                <i class="fas fa-wallet"></i>
+                                <span>Paytm</span>
+                            </button>
+                            <button class="app-btn bhim" onclick="openUPIApp('bhim')">
+                                <i class="fas fa-university"></i>
+                                <span>BHIM UPI</span>
+                            </button>
+                        </div>
+                        <p class="app-note">Click any app above to pay directly. Enter UPI ID: <strong>dhanvicakes@upi</strong> after the app opens.</p>
+                    </div>
+
+                    <div class="payment-steps">
+                        <h3>📝 How to Pay</h3>
+                        <ol>
+                            <li>Open your UPI app (Google Pay / PhonePe / Paytm)</li>
+                            <li>Scan the QR code above OR enter UPI ID: <strong>dhanvicakes@upi</strong></li>
+                            <li>Enter the order amount</li>
+                            <li>Complete the payment</li>
+                            <li>Send the payment screenshot via WhatsApp to confirm your order</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Dhanvi's Bakery</h2>
+                    <p>Welcome to Dhanvi Homemade Cakes and Bakery, where every creation is a masterpiece of taste and tradition. Located in Tada Kuppam near Sricity, we bring you the finest homemade cakes and brownies made with love and the highest quality ingredients.</p>
+                    <p>Each cake is handcrafted to perfection, ensuring that every bite is a delightful experience. From classic favourites to unique flavour combinations, we have something for every palate.</p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <span>100% Homemade</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-heart"></i>
+                            <span>Made with Love</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-truck"></i>
+                            <span>Fresh Delivery</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-star"></i>
+                            <span>Premium Quality</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Delicious Cake" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>We'd love to hear from you</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <i class="fas fa-phone"></i>
+                        <h3>Call Us</h3>
+                        <p><a href="tel:8074291418">8074291418</a></p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Location</h3>
+                        <p>Tada Kuppam, Near Sricity</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Working Hours</h3>
+                        <p>Mon - Sun: 9:00 AM - 9:00 PM</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>WhatsApp</h3>
+                        <p><a href="https://wa.me/918074291418" target="_blank">Order via WhatsApp</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Dhanvi Homemade Cakes & Bakery</h3>
+                    <p>Handcrafted with love in Tada Kuppam, Near Sricity</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#cakes">Cakes</a></li>
+                        <li><a href="#brownies">Brownies</a></li>
+                        <li><a href="#payment">Payment</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone"></i> 8074291418</p>
+                    <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/918074291418" target="_blank">Order on WhatsApp</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Dhanvi Homemade Cakes & Bakery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn btn-primary btn-order" id="orderBtn">
+                <i class="fab fa-whatsapp"></i> Order via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Place Your Order</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary" id="orderSummary"></div>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="customerName">Your Name *</label>
+                        <input type="text" id="customerName" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number *</label>
+                        <input type="tel" id="customerPhone" required placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="deliveryAddress">Delivery Address *</label>
+                        <textarea id="deliveryAddress" required placeholder="Enter your full delivery address"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="deliveryDate">Delivery Date</label>
+                        <input type="date" id="deliveryDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <div class="payment-method-selector" id="paymentMethodSelector">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="cod" checked>
+                                <span class="payment-option-content">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>Cash on Delivery</span>
+                                </span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="upi">
+                                <span class="payment-option-content">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>UPI (Google Pay / PhonePe / Paytm)</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="specialInstructions">Special Instructions</label>
+                        <textarea id="specialInstructions" placeholder="Any special requests or instructions"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fab fa-whatsapp"></i> Send Order via WhatsApp
+                    </button>
+                </form>
+                <div class="payment-note">
+                    <p><i class="fas fa-info-circle"></i> After submitting, send payment screenshot on WhatsApp to confirm order</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
